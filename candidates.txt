@@ -6,9 +6,11 @@
 # subdomains and foreign sites: if the firewall lets one kind through, it turns up in the first minute.
 # A subdomain must really exist in DNS; a made-up one passes the check too (wildcard certificates).
 
-# 1. Carried a tunnel on an Iranian network (TCI, 2026-12-07), then one or two of each kind
-chatgpt.com
-openai.com
+# 1. Clean on an Iranian line (2026-12-14, five of 74 tunnels), then one or two of each kind
+www.chess.com
+nodejs.org
+www.riotgames.com
+www.hubspot.com
 stackoverflow.com
 torob.com
 alibaba.ir
@@ -64,6 +66,8 @@ hcaptcha.com
 zoom.us
 epicgames.com
 www.sofascore.com
+chatgpt.com
+openai.com
 
 # 3. More Iranian subdomains
 assets.myket.ir
@@ -120,15 +124,11 @@ www.deepl.com
 www.npmjs.com
 www.zendesk.com
 www.fiverr.com
-www.hubspot.com
 www.namecheap.com
 shopify.com
 www.alibaba.com
 aliexpress.com
 www.trendyol.com
-www.chess.com
-www.riotgames.com
-nodejs.org
 jquery.com
 www.who.int
 www.doi.org
