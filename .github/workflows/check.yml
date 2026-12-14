@@ -4,7 +4,7 @@ on:
   schedule:
     - cron: '41 4 * * *'
   push:
-    paths: [candidates.txt, check.mjs]
+    paths: [candidates.txt, check.mjs, .github/workflows/check.yml]
   workflow_dispatch:
 
 permissions:
@@ -31,3 +31,7 @@ jobs:
           git add sni.txt
           git diff --cached --quiet || git commit -m "Update the list"
           git push
+      # jsDelivr would otherwise keep serving the old list for hours.
+      - name: Refresh the CDN's copy
+        continue-on-error: true
+        run: curl -fsS https://purge.jsdelivr.net/gh/${{ github.repository }}@main/sni.txt
