@@ -7,12 +7,14 @@
 # kinds are mixed, so a name that gets through turns up early wherever the firewall is looser.
 # A subdomain must really exist in DNS; a made-up one passes the check too (wildcard certificates).
 
-# 1. Clean on an Iranian line (2026-12-14, five of 74 tunnels)
+# 1. Always first, and never dropped (ALWAYS in check.mjs): stable on Iranian lines, says the owner
 www.chess.com
-nodejs.org
-www.riotgames.com
-www.hubspot.com
+chatgpt.com
 stackoverflow.com
+www.riotgames.com
+nodejs.org
+www.hubspot.com
+openai.com
 
 # 2. The best known foreign sites, not tried in Iran yet
 www.leagueoflegends.com
@@ -445,8 +447,6 @@ hcaptcha.com
 zoom.us
 epicgames.com
 www.sofascore.com
-chatgpt.com
-openai.com
 superuser.com
 serverfault.com
 platform.openai.com

@@ -13,6 +13,8 @@ const TIMEOUT_MS = 6_000
 const TRIES = 3
 /** Fewer than this share of the candidates passing means the check itself failed, so the old list stays. */
 const MIN_SHARE = 0.6
+/** Stable on Iranian lines: these stay at the top of the list, even when a check of theirs fails. */
+const ALWAYS = ['www.chess.com', 'chatgpt.com', 'stackoverflow.com', 'www.riotgames.com', 'nodejs.org', 'www.hubspot.com', 'openai.com']
 const HOST_NAME = /^(?=.{4,253}$)([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/
 
 const read = (file) => {
@@ -60,8 +62,10 @@ await Promise.all(
     }
   })
 )
-const list = names.filter((n) => ok.has(n))
-const dropped = names.filter((n) => !ok.has(n))
-console.log(`${list.length} of ${names.length} pass${dropped.length ? `; not served: ${dropped.join(', ')}` : ''}`)
-if (list.length < names.length * MIN_SHARE) throw new Error(`Only ${list.length} of ${names.length} pass: keeping the old list`)
+const list = [...ALWAYS, ...names.filter((n) => ok.has(n) && !ALWAYS.includes(n))]
+const dropped = names.filter((n) => !ok.has(n) && !ALWAYS.includes(n))
+const failed = ALWAYS.filter((n) => !ok.has(n))
+if (failed.length) console.log(`Kept, but not served now: ${failed.join(', ')}`)
+console.log(`${ok.size} of ${names.length} pass${dropped.length ? `; not served: ${dropped.join(', ')}` : ''}`)
+if (ok.size < names.length * MIN_SHARE) throw new Error(`Only ${ok.size} of ${names.length} pass: keeping the old list`)
 writeFileSync('sni.txt', `${list.join('\n')}\n`)
