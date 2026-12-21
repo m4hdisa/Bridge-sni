@@ -468,7 +468,6 @@ www.digitalocean.com
 claude.ai
 alibaba.ir
 myket.ir
-tgju.org
 virgool.ir
 torob.com
 sheypoor.com
@@ -478,7 +477,6 @@ technolife.ir
 p30download.ir
 abadis.ir
 footballi.net
-www.tgju.org
 cdn.virgool.ir
 api.myket.ir
 iranestekhdam.ir
