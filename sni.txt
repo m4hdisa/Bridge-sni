@@ -13,7 +13,6 @@ www.shopify.com
 leetcode.com
 lichess.org
 react.dev
-www.roblox.com
 www.gsmarena.com
 www.speedtest.net
 www.adidas.com
